@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#b5163a" />
+  <title>Para o meu amor ❤️</title>
+
+  <style>
+    :root{
+      --bg1:#2a0b12;
+      --bg2:#4b0f1f;
+      --card: rgba(0,0,0,.28);
+      --txt:#ffeef2;
+      --muted:#f3b7c6;
+      --accent:#ff3b6b;
+      --accent2:#ff7aa2;
+      --shadow: 0 22px 60px rgba(0,0,0,.45);
+      --border: rgba(255,255,255,.12);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--txt);
+      background: radial-gradient(1200px 800px at 10% 10%, var(--bg2), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* fundo com brilho suave */
+    .bg{
+      position:fixed; inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,59,107,.12), transparent 42%),
+        radial-gradient(circle at 80% 60%, rgba(255,122,162,.10), transparent 45%),
+        radial-gradient(circle at 40% 80%, rgba(255,59,107,.08), transparent 45%);
+      opacity:0.95;
+    }
+
+    /* corações flutuando */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      bottom:-40px;
+      font-size: 18px;
+      opacity:.35;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 14px rgba(255,59,107,.25));
+      user-select:none;
+    }
+    @keyframes floatUp{
+      from { transform: translateY(0) translateX(0) rotate(0deg); }
+      to   { transform: translateY(-120vh) translateX(50px) rotate(20deg); }
+    }
+
+    .card{
+      width:min(900px, 92vw);
+      margin: 24px 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 2.5vw, 28px);
+      backdrop-filter: blur(10px);
+      position:relative;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:14px;
+    }
+    h1{
+      margin: 8px 0 6px;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: .2px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 16px);
+    }
+
+    .photo-wrap{
+      position:relative;
+      margin: 18px auto 10px;
+      width: min(560px, 100%);
+      aspect-ratio: 16/10;
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+    }
+    .photo-wrap img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform .8s ease;
+    }
+    .photo-wrap:hover img{ transform: scale(1.07); }
+    .photo-glow{
+      position:absolute; inset:-20%;
+      background: radial-gradient(circle, rgba(255,59,107,.22), transparent 58%);
+      mix-blend-mode: screen;
+      pointer-events:none;
+    }
+
+    section{
+      margin-top: 18px;
+      padding: 16px 14px;
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+    }
+
+    h2{
+      margin:0 0 8px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .date{
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .timer{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .box{
+      text-align:center;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .num{
+      display:block;
+      font-size: clamp(22px, 3.5vw, 34px);
+      font-weight: 800;
+      color: #fff;
+    }
+    .label{
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .small{
+      margin: 10px 0 0;
+      color: rgba(255,238,242,.78);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .letter p{
+      margin: 8px 0 14px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: rgba(255,238,242,.94);
+      white-space: pre-line;
+    }
+    .signature{
+      display:flex;
+      gap:8px;
+      align-items: baseline;
+      justify-content:flex-end;
+      color: var(--muted);
+    }
+    .signature strong{
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .player{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      margin-top: 8px;
+    }
+    .btn{
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor:pointer;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #24060d;
+      box-shadow: 0 8px 24px rgba(255,59,107,.20);
+    }
+    .btn:hover{ filter: brightness(1.05); }
+    .btn.ghost{
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .track{
+      color: rgba(255,238,242,.85);
+      font-size: 14px;
+    }
+
+    .sep{
+      margin: 14px 0;
+      border: none;
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+
+    details summary{
+      cursor:pointer;
+      color: rgba(255,238,242,.92);
+      font-weight:700;
+    }
+
+    iframe{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      margin-top: 10px;
+      background: rgba(0,0,0,.20);
+    }
+
+    footer{
+      text-align:center;
+      margin-top: 14px;
+      color: rgba(255,238,242,.70);
+      font-size: 13px;
+    }
+
+    @media (max-width: 560px){
+      .timer{ grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="card">
+    <header>
+      <h1>Para <span id="nomeDela">Meu Amor</span> ❤️</h1>
+      <p class="subtitle" id="subtitulo">Um pedacinho do que eu sinto por você.</p>
+    </header>
+
+    <section class="photo">
+      <div class="photo-wrap">
+        <img id="foto" src="" alt="Nossa foto" />
+        <div class="photo-glow"></div>
+      </div>
+      <p class="small" id="legendaFoto"></p>
+    </section>
+
+    <section class="counter">
+      <h2>Desde o dia em que nos conhecemos…</h2>
+      <p class="date" id="dataConhecemos">—</p>
+
+      <div class="timer" role="status" aria-live="polite">
+        <div class="box">
+          <span class="num" id="days">0</span>
+          <span class="label">dias</span>
+        </div>
+        <div class="box">
+          <span class="num" id="hours">00</span>
+          <span class="label">horas</span>
+        </div>
+        <div class="box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">min</span>
+        </div>
+        <div class="box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">seg</span>
+        </div>
+      </div>
+
+      <p class="small" id="extraLinha"></p>
+    </section>
+
+    <section class="letter">
+      <h2>Algumas palavras…</h2>
+      <p id="mensagem"></p>
+
+      <div class="signature">
+        <span>Com amor,</span>
+        <strong id="seuNome">Eduardo</strong>
+      </div>
+    </section>
+
+    <section class="music">
+      <h2>Nossa música 🎶</h2>
+
+      <div class="player">
+        <button id="btnPlay" class="btn">▶ Tocar</button>
+        <button id="btnPause" class="btn ghost">⏸ Pausar</button>
+        <span class="track" id="trackName">—</span>
+      </div>
+
+      <!-- Áudio local: você pode apontar para um MP3 na mesma pasta ou um link direto. -->
+      <audio id="audio" preload="auto"></audio>
+
+      <p class="small" id="avisoMusica">
+       Nossa música, a que nos faz pensar um no outro, com apenas 3 segundos de música.
+      </p>
+
+      <hr class="sep" />
+
+      <details id="spotifyBox">
+        <summary>Clica aqui</summary>
+        <p class="small">
+          Amanda, eu quero te pedir em namoro. Quero ser seu namorado, seu parceiro, seu melhor amigo, seu tudo. Quero estar ao seu lado nos dias bons e ruins, te apoiar em cada passo, te fazer sorrir e ser o motivo do seu sorriso. Quero construir uma história linda com você, cheia de amor, respeito e carinho. Mas contudo, pedir assim não é o que imagino. Quero te mostrar, com cada gesto, cada palavra, cada momento que passarmos juntos, o quanto eu te amo e o quanto quero estar com você. Então, mais do que um pedido, isso é uma promessa: a promessa de te amar todos os dias, de cuidar de você, de ser fiel e verdadeiro, de fazer o possível e o impossível para te ver feliz. Saia comigo, não agora, mas quando tiver boa pra mim, pois te prometo, quero te fazer se sentir amada cada segundo de sua vida. Estou esperando por você. 
+        </p>
+        <iframe
+          id="spotifyFrame"
+          style="display:none"
+          height="152"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </details>
+    </section>
+
+    <footer>
+      <p>Espero que goste ;) ❤️</p>
+    </footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // >>> PERSONALIZE AQUI <<<
+    // ==========================================
+
+    // 1) Data em que vocês se conheceram:
+    // Formato: new Date(ANO, MES-1, DIA, HORA, MINUTO)
+    // Ex.: 12/05/2023 20:30 => new Date(2023, 4, 12, 20, 30)
+    const DATA_QUE_CONHECEMOS = new Date(2025, 3, 26, 11, 1, 0); // <-- TROQUE
+
+    // 2) Nomes e textos:
+    const NOME_DELA = "Amanda";  // <-- TROQUE
+    const SEU_NOME  = "Eduardo";   // <-- TROQUE
+    const SUBTITULO = "Um pedacinho do que eu sinto por você.";
+    const LEGENDA_FOTO = "Você é meu lugar favorito no mundo. 💖";
+
+    const MENSAGEM = `Desde que te encontrei, em meu rosto um sorriso coloquei.
+    Este sorriso nunca foi embora, pois amar você é ser feliz.
+    Encontrei paz, alegria e o mais 
+    importante, a minha alma gêmea.`;
+
+    // 3) Foto:
+    // Opção A (arquivo): coloque "nossa-foto.jpg" na mesma pasta do index.html e use:
+    // const FOTO_URL = "nossa-foto.jpg";
+    //
+    // Opção B (pasta assets): assets/nossa-foto.jpg
+    // const FOTO_URL = "assets/nossa-foto.jpg";
+    //
+    // Opção C (link): um link direto (terminando em .jpg/.png)
+    const FOTO_URL = "buque.jpeg"; // <-- TROQUE
+
+    // 4) Música:
+    // Opção A (MP3 local): coloque "musica.mp3" e use:
+    // const MUSICA_URL = "musica.mp3";
+    //
+    // Opção B (assets/musica.mp3)
+    // const MUSICA_URL = "assets/musica.mp3";
+    //
+    // Opção C (link direto para MP3)
+    const MUSICA_URL = "alianca.mp3"; // <-- se quiser MP3, coloque aqui
+    const NOME_DA_MUSICA = "Aliança — Tribalistas"; // nome exibido
+
+    // Opção Spotify (recomendado):
+    // Cole o link da música no Spotify e pegue o ID.
+    // Ex.: https://open.spotify.com/track/0ABCDEF...  -> ID = 0ABCDEF...
+    const SPOTIFY_TRACK_ID = ""; // <-- coloque o ID aqui (se quiser)
+
+    // ==========================================
+
+    const $ = (id) => document.getElementById(id);
+
+    // Preenche infos
+    $("nomeDela").textContent = NOME_DELA;
+    $("seuNome").textContent  = SEU_NOME;
+    $("subtitulo").textContent = SUBTITULO;
+    $("mensagem").textContent = MENSAGEM;
+    $("foto").src = FOTO_URL;
+    $("legendaFoto").textContent = LEGENDA_FOTO;
+    $("trackName").textContent = NOME_DA_MUSICA;
+
+    // Data bonitinha em pt-BR
+    const fmt = new Intl.DateTimeFormat("pt-BR", {
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    $("dataConhecemos").textContent = fmt.format(DATA_QUE_CONHECEMOS);
+
+    // Contador
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function atualizarContagem(){
+      const agora = new Date();
+      let diff = agora - DATA_QUE_CONHECEMOS;
+      if (diff < 0) diff = 0;
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      $("days").textContent = days;
+      $("hours").textContent = pad(hours);
+      $("minutes").textContent = pad(minutes);
+      $("seconds").textContent = pad(seconds);
+
+      $("extraLinha").textContent =
+        `E eu escolheria você de novo, em cada um desses ${days} dias. 💞`;
+    }
+    setInterval(atualizarContagem, 1000);
+    atualizarContagem();
+
+    // Música (MP3)
+    const audio = $("audio");
+    if (MUSICA_URL && MUSICA_URL.trim().length > 0) {
+      audio.src = MUSICA_URL;
+    } else {
+      // se não tiver MP3, desabilita player local para não confundir
+      $("btnPlay").disabled = true;
+      $("btnPause").disabled = true;
+      $("btnPlay").style.opacity = 0.6;
+      $("btnPause").style.opacity = 0.6;
+      $("avisoMusica").textContent =
+        "Você não configurou um MP3. Use o Spotify abaixo (recomendado) ou informe a URL do MP3 no código.";
+    }
+
+    $("btnPlay").addEventListener("click", async () => {
+      try {
+        await audio.play();
+      } catch (e) {
+        alert("O navegador bloqueou a reprodução. Clique novamente ou use o Spotify.");
+      }
+    });
+
+    $("btnPause").addEventListener("click", () => audio.pause());
+
+    // Spotify embed (se tiver ID)
+    if (SPOTIFY_TRACK_ID && SPOTIFY_TRACK_ID.trim().length > 0) {
+      const frame = $("spotifyFrame");
+      frame.src = `https://open.spotify.com/embed/track/${SPOTIFY_TRACK_ID}?utm_source=generator`;
+      frame.style.display = "block";
+    } else {
+      // se não tiver ID, deixa o details mas sem iframe
+      // (você pode esconder completamente se preferir)
+      // $("spotifyBox").style.display = "none";
+    }
+
+    // Corações flutuando
+    const hearts = $("hearts");
+    const heartChars = ["❤️","💖","💘","💕","💞","🌹"];
+    const total = 18;
+
+    function rand(min, max){ return Math.random() * (max-min) + min; }
+
+    for(let i=0;i<total;i++){
+      const s = document.createElement("span");
+      s.className = "heart";
+      s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      s.style.left = rand(0, 100) + "vw";
+      s.style.animationDuration = rand(10, 22) + "s";
+      s.style.animationDelay = rand(0, 10) + "s";
+      s.style.fontSize = rand(16, 28) + "px";
+      s.style.opacity = rand(0.18, 0.50);
+      hearts.appendChild(s);
+    }
+  </script>
+</body>
+</html>
